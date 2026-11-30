@@ -195,6 +195,7 @@ all_panes = false
 
 [appearance.selection]
 multi_format = "plain"
+osc52_write = "on"
 
 [path_picker]
 show_hidden = false
