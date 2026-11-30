@@ -10,7 +10,14 @@ return {
 			["<C-y>"] = { "accept", "fallback" },
 			["<C-k>"] = { "select_prev", "fallback" },
 			["<C-j>"] = { "select_next", "fallback" },
-			["<Tab>"] = { "snippet_forward", "fallback" },
+			-- Accept GitHub Copilot suggestion
+			["<Tab>"] = {
+				"snippet_forward",
+				function()
+					return vim.lsp.inline_completion.get()
+				end,
+				"fallback",
+			},
 			["<S-Tab>"] = { "snippet_backward", "fallback" },
 		},
 		snippets = { preset = "luasnip" },

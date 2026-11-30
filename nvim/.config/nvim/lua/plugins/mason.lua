@@ -153,6 +153,7 @@ return {
 		})
 		vim.lsp.enable("typos_lsp")
 		vim.lsp.enable("marksman")
+		vim.lsp.enable("copilot")
 
 		require("mason").setup({})
 
@@ -207,6 +208,7 @@ return {
 				"tflint",
 				"typos_lsp",
 				"marksman",
+				"copilot",
 			},
 		})
 
@@ -227,6 +229,17 @@ return {
 				vim.keymap.set("n", "gr", "<cmd>lua vim.lsp.buf.references()<cr>", opts)
 				vim.keymap.set("n", "gs", "<cmd>lua vim.lsp.buf.signature_help()<cr>", opts)
 				vim.keymap.set("n", "<leader>rn", "<cmd>lua vim.lsp.buf.rename()<cr>", opts)
+
+				local client = assert(vim.lsp.get_client_by_id(event.data.client_id))
+				if client:supports_method("textDocument/inlineCompletion", event.buf) then
+					vim.lsp.inline_completion.enable(true, { bufnr = event.buf })
+					vim.keymap.set(
+						"i",
+						"<C-g>",
+						vim.lsp.inline_completion.select,
+						{ buffer = event.buf, desc = "Cycle the inline completion suggestions" }
+					)
+				end
 			end,
 		})
 	end,
