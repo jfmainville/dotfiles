@@ -53,11 +53,8 @@ require("vim._core.ui2").enable({
 	},
 })
 
--- Copy the buffer clipboard to the system clipboard
-vim.opt.clipboard = "unnamedplus"
-
--- Use OSC 52 to copy through the terminal in remote SSH sessions and herdr
-if vim.env.SSH_TTY then
+-- Use OSC 52 to copy through the terminal in remote SSH sessions and TUIOS
+if vim.env.SSH_TTY or vim.env.TUIOS_ENV == "1" then
 	local function paste()
 		return { vim.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
 	end
@@ -74,6 +71,9 @@ if vim.env.SSH_TTY then
 		},
 	}
 end
+
+-- Copy the buffer clipboard to the system clipboard
+vim.opt.clipboard = "unnamedplus"
 
 -- Improve search text highlighting
 vim.on_key(function(char)
