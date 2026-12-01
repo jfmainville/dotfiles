@@ -6,7 +6,7 @@ return {
 		{
 			"<leader>e",
 			function()
-				require("oil").open(nil, { preview = { vertical = true, split = "belowright" } })
+				require("oil").open()
 			end,
 			desc = "Open Oil explorer",
 		},
