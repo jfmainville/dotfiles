@@ -1,6 +1,6 @@
 ---
 name: pr-resolve-review
-description: Handle every unanswered review comment and change request on the current PR. Fixes real issues, pushes, updates the PR description, replies in-thread, and resolves only fixed bot threads.
+description: Handle unanswered review comments from Claude Bot, Copilot, and standard PR review agents on the current PR. Fixes real issues, pushes, updates the PR description, replies in-thread, and resolves only fixed bot threads.
 license: MIT
 compatibility: Requires git and gh.
 allowed-tools: Bash(gh api *) Bash(gh pr *) Bash(git add *) Bash(git commit *) Bash(git push *)
@@ -41,8 +41,11 @@ gh api --paginate "repos/$OWNER/$REPO/pulls/$PR/reviews" \
   -q '.[] | {id, state, body, submitted_at, author: .user.login}'
 ```
 
-- Skip resolved threads. A thread started by another account is unanswered when its last comment isn't from your login. A thread started by your login is unanswered when its last comment doesn't start with `🤖 *AI Agent:* `. Your login's comments without the prefix are the user's own.
-- A reviewer's latest review that is `CHANGES_REQUESTED` with a body is a **change request**. Ignore your own reviews and plain issue comments.
+- Skip resolved threads and all threads not started or maintained by an automated review account.
+- Only address Claude Bot, Copilot, and standard PR review agents. Standard agents include accounts with `bot` in the login or `[bot]` suffix, plus known review-agent accounts such as `claude`, `claude[bot]`, `claude-code`, `github-copilot`, `github-copilot[bot]`, `copilot`, or `copilot-pull-request-reviewer[bot]`.
+- Keep the current user's login as the reviewer identity. Never treat human-authored threads or the current user's own comments as bot reviews.
+- A thread started by another account is unanswered when its last comment isn't from your login. A thread started by your login is unanswered when its last comment doesn't start with `🤖 *AI Agent:* `. Your login's comments without the prefix are the user's own.
+- A reviewer's latest review that is `CHANGES_REQUESTED` with a body is a **change request**. Ignore human accounts, your own reviews, and plain issue comments.
 - If nothing is unanswered, print "No unanswered comments found" and stop.
 
 ## 2. Evaluate
@@ -50,7 +53,7 @@ gh api --paginate "repos/$OWNER/$REPO/pulls/$PR/reviews" \
 Read the code for each comment. Evaluate change requests like human comments.
 
 - **Bot**: **TRUE POSITIVE** (a real bug), **FALSE POSITIVE** (misread code, framework patterns, intentional behavior, or style not in the rules), or **UNCERTAIN**.
-- **Human**: **ACTIONABLE**, **DISCUSSION** (unclear trade-off or subjective), **ALREADY ADDRESSED**, or **UNCERTAIN**. Humans usually have context you lack, so prefer their suggested code unless it adds issues.
+- **Human**: **ACTIONABLE**, **DISCUSSION** (unclear trade-off or subjective), **ALREADY ADDRESSED**, or **UNCERTAIN**. Do not evaluate or modify code for human-authored threads because this skill is limited to automated review agents.
 - **UNCERTAIN** covers architectural fixes, unclear intent, several valid readings, or risky side effects. Ask instead of guessing.
 - A ` ```suggestion ` block that is correct gets applied verbatim to `line` (from `startLine`), with only the changes needed to compile and lint.
 
@@ -74,9 +77,10 @@ gh api "repos/$OWNER/$REPO/pulls/$PR/comments" -f body="<reply>" -F in_reply_to=
 
 - Bot TRUE POSITIVE, fixed and pushed, gets the fix and is resolved. This is the only resolved outcome.
 - Bot FALSE POSITIVE gets why it isn't a bug, left open.
-- Human comments get the outcome, left open.
-- DISCUSSION and UNCERTAIN get a clarifying question, left open.
+- Bot DISCUSSION and UNCERTAIN get a clarifying question, left open.
 - Change requests get no reply, since that would need a new comment. List them in the report.
+- Replies are short, direct, and Markdown formatted. Use inline backticks for technical terms and code. Never include a commit SHA, attribution, greeting, or bare URL.
+- Never reply to or resolve a human-authored thread.
 
 Replies follow the `git.md` Writing Style, at one sentence (two at most), leading with the outcome, e.g. "Fixed, `token` is now checked for `null` before use." No greetings, restating, SHAs, links, trailing whitespace, or attribution. In threads started by your login only, prefix `🤖 *AI Agent:* `, whose colon is the only one allowed.
 
