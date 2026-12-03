@@ -37,4 +37,4 @@ Implement the task following `~/.agents/rules/` (`general.md` and the language f
 
 ## 5. Commit, Push, and Open the PR
 
-Run the format and lint check from `general.md`, then commit, push, and open a draft PR against the base, following `~/.agents/rules/git.md`. After any later push, update the PR as `git.md` requires. Report the PR URL.
+Run the format and lint check from `general.md`, then commit, push, and open a draft PR against the base, following `~/.agents/rules/git.md`. Before committing, resolve both identity fields with `git config user.name` and `git config user.email`; Git will prefer repository-local values and fall back to global values. Use those effective configured values as the commit author—do not substitute an identity from another source. If either value is unset, follow `git.md` to configure the missing value, then resolve and use it via `git config` before committing. After any later push, update the PR as `git.md` requires. Report the PR URL.
