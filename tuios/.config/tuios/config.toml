@@ -1,5 +1,5 @@
 [appearance]
-theme = "retrowave"
+theme = "pro"
 background = "off"
 glyphs = "unicode"
 dim_foreground = true
@@ -92,7 +92,7 @@ enabled = false
 
 [appearance.sidebar]
 width = 30
-enabled = true
+enabled = false
 show_numbers = true
 file_icons = true
 file_icon_colors = true
@@ -131,9 +131,9 @@ width = 35
 tokens = ["session", "need", "harness", "name", "elapsed", "context", "subagents", "pr", "meta", "now", "message"]
 
 [dock]
-left = ["mode", "session", "workspaces", "tape"]
+left = ["mode", "workspaces", "tape"]
 right = ["notifications", "transfers", "copy-help", "cpu", "ram", "clock", "session-controls"]
-center = ["windows"]
+center = ["session", "windows"]
 
 [notifications]
 level = "warning"
