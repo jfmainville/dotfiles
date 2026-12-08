@@ -21,6 +21,7 @@ return {
 		},
 		skip_confirm_for_simple_edits = true,
 		keymaps = {
+			["<C-l>"] = false,
 			["<C-p>"] = { "actions.preview", opts = { vertical = true, split = "belowright" } },
 		},
 	},
