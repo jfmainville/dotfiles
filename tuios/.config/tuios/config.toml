@@ -1,208 +1,235 @@
+[agents]
+acp_version = 1
+answer_advance = true
+card_preview = 'auto'
+enabled = false
+fold_working = false
+name_hint = 'off'
+reply_markers = false
+view_list = 'column'
+
 [appearance]
-theme = "pro"
-background = "off"
-glyphs = "unicode"
+auto_enter_terminal_on_focus = 'off'
+background = 'off'
+border_gradient_angle = 45
+border_style = 'glyphs'
+calm = false
+click_to_type = "double"
+confirm_close = 'never'
+confirm_quit = false
 dim_foreground = true
-session_border = false
-session_colors = false
+dim_multifocus = false
+dock_compact = false
+dock_mode_pill = "tiling"
+dock_mode_split_letter = true
+dock_pill_caps = true
+dock_prefix_indicator = "pill"
+dock_workspace_tabs = true
+dockbar_position = 'bottom'
+drop_preview = 'outline'
+focus_follows_mouse = false
+focus_wrap = false
+frame_panels = true
+gap = 0
 git_dirty = true
 global_session = false
-dockbar_position = "top"
+glyphs = 'default'
+hide_scrollbar = false
+hide_window_buttons = false
+host_title = 'session'
+link_click = 'both'
+link_hover = 'safe'
+links = 'all'
+master_grid = true
+master_position = 'left'
+motion = 'full'
+new_window_follow_ssh = true
+new_window_inherit_cwd = true
+niri_reverse_scroll = false
+niri_scroll_snap = false
+nvim_navigation = true
+pane_overlays = true
+panel_padding = 2
+right_click_opens_menu = false
+session_border = false
+session_colors = false
+shared_borders = false
 show_clock = true
 show_cpu = true
 show_ram = true
-dock_workspace_tabs = true
-dock_pill_caps = true
-dock_prefix_indicator = "pill"
-dock_compact = false
-confirm_close = "never"
-confirm_quit = false
-whichkey_position = "bottom-right"
-nvim_navigation = true
-focus_wrap = false
-new_window_inherit_cwd = true
-new_window_follow_ssh = true
-tiling_scheme = "spiral"
-dock_mode_pill = "tiling"
-whichkey_enabled = true
+theme = 'nocturnal_winter'
+tiling_scheme = 'spiral'
 whichkey_delay_ms = 700
-wrap_lists = true
-click_to_type = "double"
-auto_enter_terminal_on_focus = "off"
-right_click_opens_menu = false
-zoom_max_width = 0
-master_grid = true
-link_hover = "safe"
-link_click = "both"
-links = "all"
-border_style = "normal"
-frame_panels = false
-pane_overlays = false
-window_title_position = "top"
-window_title_style = "pill"
-window_title_align = "left"
-host_title = "session"
-shared_borders = false
-hide_window_buttons = true
-window_button_style = "dots"
-window_button_position = "right"
-hide_scrollbar = false
-border_gradient_angle = 45
-gap = 0
-drop_preview = "outline"
-master_position = "left"
-niri_scroll_snap = false
-dock_mode_split_letter = false
-dim_multifocus = false
-niri_reverse_scroll = false
-zoom_follows_focus = true
-zoom_borderless = false
+whichkey_enabled = true
+whichkey_position = 'bottom-right'
+window_button_position = 'right'
+window_button_style = 'dots'
 window_button_zoom = true
+window_mode_indicator = 'bar'
+window_title_align = 'left'
+window_title_position = 'top'
+window_title_style = 'pill'
+wrap_lists = true
+zen_mode = 'disabled'
+zoom_borderless = false
+zoom_follows_focus = true
+zoom_max_width = 0
+dock_workspace_tab_format = "{index}"
+dock_workspace_tooltip = true
 
-[startup]
-tiled = true
-daemon = true
-open_default_window = true
-layout = "bsp"
-start_in_terminal_mode = true
+[appearance.scrollbar]
+style = 'track'
 
-[keybindings]
-leader_key = "ctrl+a"
-preset = "tmux"
-
-[keybindings.prefix_mode]
-last_pane = ["a"]
-toggle_zoom = ["z"]
-launcher = []
-prefix_fullscreen = []
-resize_pane_left_5 = ["opt+left", "ctrl+left", "shift+left"]
-resize_pane_down_5 = ["opt+down", "ctrl+down", "shift+down"]
-resize_pane_right_5 = ["opt+right", "ctrl+right", "shift+right"]
-resize_pane_up_5 = ["opt+up", "ctrl+up", "shift+up"]
-
-[keybindings.terminal_mode]
-terminal_focus_left = ["ctrl+h", "alt+left"]
-terminal_focus_down = ["ctrl+j", "alt+down"]
-terminal_focus_up = ["ctrl+k", "alt+up"]
-terminal_focus_right = ["ctrl+l", "alt+right"]
-prefix_selection = ["alt+s"]
-
-[spotlight]
-enabled = false
+[appearance.selection]
+multi_format = 'plain'
+osc52_write = 'on'
+flash_style = "diagonal"
 
 [appearance.sidebar]
-width = 30
+density = 'roomy'
+editor = 'nvim'
 enabled = false
-show_numbers = true
-file_icons = true
-file_icon_colors = true
-folder_click = "both"
-file_drag = true
-files_style = "tree"
-file_delete = "trash"
-editor = "nvim"
-group_main = false
-marquee = true
-subagent_rows = "tree"
-subagent_collapse = "off"
-subagent_max_rows = 0
-position = "right"
-sections = "sessions,git,agents,files"
-header_case = "uppercase"
-row_style = "underline"
-header_style = "rule"
-density = "roomy"
-show_glyphs = true
-show_counts = false
 file_actions = true
+file_delete = 'trash'
+file_drag = true
+file_icon_colors = true
+file_icons = true
+files_style = 'tree'
+folder_click = 'both'
+group_main = false
+header_case = 'uppercase'
+header_style = 'icon'
+marquee = true
 peek = false
-tooltips = false
 per_session = false
+position = 'right'
+row_style = 'bar'
+sections = 'agents,sessions,git,terminals,files'
+show_counts = true
+show_glyphs = true
+show_numbers = true
+subagent_collapse = 'off'
+subagent_max_rows = 0
+subagent_rows = 'tree'
+tooltips = false
+width = 30
 
-[appearance.sidebar.right]
-width = 35
-enabled = true
+[appearance.sidebar.agent_row]
+tokens = ['session', 'need', 'harness', 'name', 'elapsed', 'context', 'subagents', 'pr', 'meta', 'now', 'message']
 
 [appearance.sidebar.left]
 enabled = false
 width = 35
 
-[appearance.sidebar.agent_row]
-tokens = ["session", "need", "harness", "name", "elapsed", "context", "subagents", "pr", "meta", "now", "message"]
-
-[dock]
-left = ["mode", "workspaces", "tape"]
-right = ["notifications", "transfers", "copy-help", "cpu", "ram", "clock", "session-controls"]
-center = ["session", "windows"]
-
-[notifications]
-level = "warning"
-style = "full"
-bell = "both"
-machine_offer = true
-duration = 3
-
-[notifications.agent]
-sound = true
-sound_mode = "bell"
+[appearance.sidebar.right]
 enabled = true
-
-[workspaces]
-new_window_when_empty = true
-
-[hosts.pipmtllwks101]
-addr = "pipmtllwks101"
-
-[agents]
-view_list = "column"
-name_hint = "off"
-enabled = true
-acp_version = 1
-card_preview = "auto"
-answer_advance = true
-fold_working = false
-
-[motion]
-workspace = "slide"
-layout = "on"
-zoom = "on"
+width = 35
 
 [daemon]
-resume_agents = "auto"
-keep_awake = "off"
-window_size = "latest"
+keep_awake = 'off'
+resume_agents = 'auto'
+window_size = 'latest'
+single_client = false
+ssh_agent = "off"
 
-[tasks]
-auto_stage = true
-
-[worktree]
-setup_async = false
-
-[appearance.scrollbar]
-style = "track"
-
-[review]
-scope = "base"
-focus = "diff"
-
-[panes]
-navigator_search = true
-navigator_layout = "tree"
-drag_and_drop = false
+[dock]
+center = ["session"]
+left = ['mode', 'workspaces', 'tape']
+right = ["notifications", "transfers", "copy-help", "cpu", "ram", "clock", "session-controls"]
 
 [hints]
 all_panes = false
 
-[appearance.selection]
-multi_format = "plain"
-osc52_write = "on"
+[hosts]
+[hosts.pipmtllwks101]
+addr = 'jfmainville@pipmtllwks101'
+
+[keybindings]
+leader_key = 'ctrl+a'
+preset = 'tmux'
+window_mode = true
+
+[keybindings.prefix_mode]
+last_pane = ['a']
+launcher = []
+prefix_fullscreen = []
+resize_pane_down_5 = ['opt+down', 'ctrl+down', 'shift+down']
+resize_pane_left_5 = ['opt+left', 'ctrl+left', 'shift+left']
+resize_pane_right_5 = ['opt+right', 'ctrl+right', 'shift+right']
+resize_pane_up_5 = ['opt+up', 'ctrl+up', 'shift+up']
+toggle_zoom = ['z']
+
+[keybindings.terminal_mode]
+prefix_selection = ['alt+s']
+terminal_focus_down = ['ctrl+j', 'alt+down']
+terminal_focus_left = ['ctrl+h', 'alt+left']
+terminal_focus_right = ['ctrl+l', 'alt+right']
+terminal_focus_up = ['ctrl+k', 'alt+up']
+
+[motion]
+layout = 'on'
+workspace = 'slide'
+zoom = 'on'
+
+[notifications]
+bell = 'both'
+duration = 3
+level = 'warning'
+machine_offer = true
+style = 'full'
+
+[notifications.agent]
+enabled = true
+sound = true
+sound_mode = 'bell'
+
+[panes]
+drag_and_drop = true
+navigator_layout = 'tree'
+navigator_search = true
+drag_and_drop_desktop = true
 
 [path_picker]
 show_hidden = false
 
+[quick_look]
+previewer = []
+
+[review]
+focus = 'diff'
+scope = 'base'
+
+[screenshot]
+controls = 'auto'
+frame = 'window'
+
 [shell]
+integration = 'auto'
 login = false
-integration = "auto"
+
+[spotlight]
+enabled = false
+
+[startup]
+daemon = true
+layout = 'bsp'
+open_default_window = true
+start_in_terminal_mode = true
+tiled = true
 
 [tape]
 show_status = true
+
+[tasks]
+auto_stage = true
+
+[workspaces]
+new_window_when_empty = true
+
+[worktree]
+setup_async = false
+
+[dock.tabs]
+style = "pill"
+active_underline = false
+active_bold = true
