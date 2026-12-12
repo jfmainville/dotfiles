@@ -15,6 +15,7 @@ vim.opt.nu = true
 vim.opt.relativenumber = true
 -- Remove the duplicate mode indicator
 vim.opt.showmode = false
+vim.opt.showcmd = false
 vim.opt.list = false
 
 vim.opt.tabstop = 2
