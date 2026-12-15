@@ -2,7 +2,7 @@
 acp_version = 1
 answer_advance = true
 card_preview = 'auto'
-enabled = false
+enabled = true
 fold_working = false
 name_hint = 'off'
 reply_markers = false
