@@ -1,0 +1,6 @@
+agent = "opencode"
+theme = "dracula"
+agent-placement = "tab"
+
+[keys]
+quit = ["q"]

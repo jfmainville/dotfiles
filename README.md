@@ -52,7 +52,7 @@ sudo apt-get install neovim stow ripgrep fzf
    the following bash script as your regular user (it calls `sudo` where needed):
 
 ```bash
-stow nvim alacritty ghostty herdr tuios agents zsh
+stow nvim alacritty ghostty herdr tuios agents revhunk zsh
 chmod +x ~/dotfiles/init.sh
 ~/dotfiles/init.sh
 
@@ -80,6 +80,7 @@ The table below presents the folder structure for this repository:
 | herdr      | Contains the Herdr terminal multiplexer config     |
 | tuios      | Contains the TUIOS window manager config           |
 | agents     | Contains the shared AI coding agent skills         |
+| revhunk    | Contains the Revhunk configuration                 |
 | zsh        | Contains the Zsh configuration file                |
 
 Every folder except `fonts` and `oh-my-posh` is a [GNU Stow](https://www.gnu.org/software/stow/) package: its contents
