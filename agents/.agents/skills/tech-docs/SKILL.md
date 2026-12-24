@@ -2,7 +2,7 @@
 name: tech-docs
 description: Write or update a repository's technical docs (architecture and implementation per service, with Mermaid diagrams and tables) on a given branch, then commit and open a draft PR. Use for "tech-docs NUA-1234-billing-docs", "document this repo", or "update the docs".
 license: MIT
-compatibility: Requires git and an authenticated gh.
+compatibility: Requires git and authenticated `gh`.
 allowed-tools: Bash(git *) Bash(gh *)
 argument-hint: "<branch-name> [product, service, or path] [output directory, defaults to docs]"
 metadata:
@@ -11,48 +11,35 @@ metadata:
   homepage: https://github.com/jfmainville/dotfiles
 ---
 
-Document how each service is built and works, with only what a new engineer needs. Rules live in `~/.agents/rules/`.
+Document how each service is built and works, focusing on what a new engineer needs. Follow `~/.agents/rules/`.
 
-## 1. Parse and Branch
+## 1. Parse and branch
 
-Arguments: $ARGUMENTS (`<branch-name> [target] [output-dir]`)
-
-- The branch name is required and used verbatim. Its leading `^[A-Za-z]+-[0-9]+` is the task ID, if there is one.
-- The target defaults to the whole repo, and the output directory to `docs/`.
-- If `git status` shows changes or the branch exists, ask the user. Otherwise branch from the freshly pulled default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`).
+Arguments: `$ARGUMENTS` (`<branch-name> [target] [output-dir]`). Branch name is required and used verbatim; target defaults to the whole repo and output to `docs/`. If the worktree is dirty or branch exists, ask first. Otherwise branch from the freshly pulled default branch, found with `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`.
 
 ## 2. Understand
 
-Never document what you haven't confirmed in code, config, or infrastructure.
-
-- Detect a monorepo (`apps/`, `services/`, `packages/`, workspace files, several deployables).
-- Per service, find the entry points, interfaces (routes, gRPC, queues, CLI), data stores, external dependencies, and configuration.
-- Find the cloud provider and managed services from the infrastructure and CI files.
-- Update existing docs and `README.md` files instead of rewriting them, and remove what is no longer true.
+Document only facts confirmed in code, config, or infrastructure. Detect monorepos; for each service identify entry points, interfaces (routes, gRPC, queues, CLI), stores, external dependencies, configuration, cloud services, and CI/deploy flow. Update existing docs and READMEs rather than replacing useful content; remove stale information.
 
 ## 3. Structure
 
 Use as few files as possible:
 
-```
-docs/README.md            # What it is, why it exists, and a table linking every doc
-docs/architecture.md      # Cloud diagram, components table, sequence diagrams, data stores, dependencies
-docs/implementation.md    # Code layout, key modules, configuration and env vars, run, test, deploy
+```text
+docs/README.md          # purpose and index
+docs/architecture.md   # cloud diagram, components, flows, stores, dependencies
+docs/implementation.md # layout, modules, config/env, run, test, deploy
 ```
 
-For a monorepo, use `docs/README.md` (the product index), `docs/general/architecture.md` (shared infrastructure and how products interact), `docs/general/conventions.md` (only if needed), and `docs/<product>/` with the three files above, named after the product's directory. Link to general content instead of repeating it.
+For monorepos, use `docs/README.md`, `docs/general/architecture.md`, optional `docs/general/conventions.md`, and `docs/<product>/` with the three files above. Link to shared material rather than repeating it.
 
 ## 4. Write
 
-- Write for humans, concisely, with no intro or summary filler. Explain the why of non-obvious decisions only.
-- Prefer tables and lists, with paragraphs of three sentences at most. Every bullet ends with a period.
-- No em dashes, semicolons, or colons as separators outside code, paths, URLs, and Mermaid.
-- Headings are short and Title Case, with no separators. No horizontal rules.
-- Inline code for file names, paths, versions, commands, env vars, and technical terms. Link to source files with relative paths instead of copying code.
-- Use Mermaid for every diagram, never images or ASCII art, with one sentence above each saying what it shows and one idea per diagram.
-  - Architecture is a `flowchart` with nested `subgraph`s for provider, account, region, and network, with nodes named after the real managed services (`Amazon RDS`, `Cloud Run`).
-  - Each main flow (a request, auth, a job, a deploy) gets a `sequenceDiagram`. Use `erDiagram` or `stateDiagram-v2` when they fit.
+- Be concise; explain only non-obvious decisions. Prefer tables/lists, paragraphs up to three sentences, and bullets ending with periods.
+- Short Title Case headings; no horizontal rules, em dashes, or separator colons/semicolons.
+- Use inline code for technical names and relative links to source files.
+- Use Mermaid, not images or ASCII art. Introduce each diagram with one sentence. Architecture uses a provider/account/region/network flowchart; main request/auth/job/deploy flows use sequence diagrams. Use ER/state diagrams where they fit.
 
-## 5. Commit and Open the PR
+## 5. Verify and deliver
 
-Run the format and lint check from `general.md` and render-check the diagrams (`npx -y @mermaid-js/mermaid-cli`, if available). Commit per `git.md` with the `docs` type, with the product or `general` as scope, one commit per product in a monorepo. Open a draft PR per `git.md`. **Changes** lists the products documented or docs significantly changed, and **Additional Notes** lists what couldn't be confirmed from the code. Report the PR URL.
+Run formatting/lint per `general.md`; render-check Mermaid with `npx -y @mermaid-js/mermaid-cli` if available. Commit as `docs` with product/`general` scope per `git.md` (one commit per product in a monorepo), then open a draft PR. In PR **Changes**, list products documented or materially changed; in **Additional Notes**, list anything unconfirmed. Report the PR URL.

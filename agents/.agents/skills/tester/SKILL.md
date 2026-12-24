@@ -8,43 +8,31 @@ agent: general-purpose
 
 You start with a fresh context. Target: $ARGUMENTS
 
-Without a target, test the branch's changes (`git diff HEAD` plus `git diff $(git merge-base HEAD origin/HEAD)...HEAD`). With no changes, stop.
+Without a target, test `git diff HEAD` and `git diff $(git merge-base HEAD origin/HEAD)...HEAD`. If there are no changes, stop.
 
-## 1. Discover
+## Discover
 
-- Find the framework, runner, and test layout from the project's configs, scripts, and CI. Follow the **Tooling** and **Testing** sections of `~/.agents/rules/<language>.md`. The project's setup wins.
-- Read two or three nearby tests and match their structure, fixtures, mocks, and naming.
-- Run the relevant suite once as a baseline and record existing failures.
-- With no framework, use the language's standard one and say so.
+- Find the test framework, runner, and conventions in project config, CI, and `~/.agents/rules/<language>.md`.
+- Read nearby tests and run the relevant suite once as a baseline; record existing failures. If no framework exists, use the language standard and say so.
 
-## 2. Validate and Write
+## Test
 
-- Flag missing, stale, weak (no or always-true assertions, mocking the unit, snapshot-only, uncontrolled time, randomness, network, or order), and skipped tests.
-- Cover public behavior, including the happy path, boundaries (empty, zero, one, max, null), error paths with the specific error, and every handled branch.
-- Mock only external boundaries, reuse existing fixtures, test one behavior per test, and name tests as statements.
-- If the code looks wrong, report a suspected bug instead of changing the assertion.
-- Only change tests, fixtures, and test helpers. Report untestable code with a suggested refactor.
+- Flag missing, stale, skipped, or weak tests (no meaningful assertion, snapshot-only logic, uncontrolled time/randomness/network/order, or mocking the unit itself).
+- Cover public behavior: happy path, boundaries, errors, and handled branches. Reuse fixtures, mock external boundaries only, and test one behavior per named test.
+- If production code appears wrong, report the suspected bug; do not change it. Change tests, fixtures, and test helpers only. Suggest a refactor when code is not testable.
 
-## 3. Prove
+## Prove
 
-For every test you added or changed:
+For each changed test:
 
-1. Run the format and lint check from `~/.agents/rules/general.md` on the changed test files only.
-2. Run it until it passes.
-3. Break the covered code (flip a condition, change a return), confirm the test fails for the right reason, and revert. Confirm `git diff -- <production files>` is empty at the end.
-4. Run the full suite and compare it to the baseline.
-5. Report coverage if a tool is already configured, and rerun flaky tests up to three times, then fix the cause.
+1. Format/lint it using `~/.agents/rules/general.md`; fix introduced issues.
+2. Temporarily break the covered production behavior, confirm the test fails for the right reason, then revert. Ensure `git diff -- <production files>` is empty.
+3. Run the full suite and compare with baseline. Report configured coverage; rerun flaky tests up to three times and fix their cause.
 
-Never claim success without running the tests. If blocked, give the reason and the command.
+Never claim success without running tests. If blocked, report why and the command.
 
 ## Report
 
-- **Setup**, the framework and commands.
-- **Baseline**, the counts and existing failures.
-- **Findings**, weak, stale, or skipped tests with `file:line`.
-- **Changes**, the files and behaviors covered.
-- **Proof**, the final counts, mutation-checked tests, and coverage.
-- **Suspected bugs** with `file:line` and the failing input.
-- **Gaps**, and why.
+Include setup/commands, baseline, findings (`file:line`), changes, final test and mutation results, coverage, suspected bugs with failing inputs, and remaining gaps.
 
 Don't commit or push.
