@@ -2,21 +2,21 @@
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
   "console_title_template": " {{ .Folder }} :: {{if .Root}}Admin{{end}}",
   "palette": {
-    "main-bg": "#24283b",
-    "terminal-red": "#ff16b0",
-    "pistachio-green": "#fcee54",
-    "terminal-green": "#929292",
-    "terminal-yellow": "#ff901f",
-    "terminal-blue": "#46bdff",
-    "celeste-blue": "#df81fc",
-    "light-sky-blue": "#46bdff",
-    "terminal-white": "#c0caf5",
-    "white-blue": "#a9b1d6",
-    "blue-bell": "#9aa5ce",
-    "pastal-grey": "#cfc9c2",
-    "terminal-magenta": "#ff92df",
-    "blue-black": "#565f89",
-    "terminal-black": "#414868",
+    "main-bg": "#080B1E",
+    "terminal-red": "#FF2E63",
+    "pistachio-green": "#39FF14",
+    "terminal-green": "#00FFC2",
+    "terminal-yellow": "#FAFF00",
+    "terminal-blue": "#1FA8FF",
+    "celeste-blue": "#B26BFF",
+    "light-sky-blue": "#5CE1FF",
+    "terminal-white": "#5CE1FF",
+    "white-blue": "#5B6B9E",
+    "blue-bell": "#5B6B9E",
+    "pastal-grey": "#5B6B9E",
+    "terminal-magenta": "#FF2CDF",
+    "blue-black": "#24306E",
+    "terminal-black": "#0E1330",
     "t-background": "p:main-bg"
   },
   "blocks": [
@@ -33,24 +33,24 @@
         {
           "type": "session",
           "style": "plain",
-          "foreground": "p:terminal-yellow",
+          "foreground": "p:celeste-blue",
           "template": "{{ .HostName }} "
         },
         {
           "type": "path",
           "style": "plain",
-          "foreground": "p:terminal-magenta",
+          "foreground": "p:light-sky-blue",
           "options": {
             "style": "full"
           },
-          "template": "<b>{{ .Path }}</b> <p:light-sky-blue>\u26a1</>"
+          "template": "<b>{{ .Path }}</b> <p:pistachio-green>\u26a1</>"
         },
         {
           "type": "git",
           "style": "plain",
-          "foreground": "p:light-sky-blue",
+          "foreground": "p:terminal-green",
           "foreground_templates": [
-            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:terminal-red{{ end }}",
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:terminal-yellow{{ end }}",
             "{{ if and (gt .Ahead 0) (gt .Behind 0)}}p:light-sky-blue {{ end }}",
             "{{ if gt .Ahead 0 }}p:terminal-blue{{ end }}",
             "{{ if gt .Behind 0 }}p:celeste-blue{{ end }}"
@@ -101,13 +101,13 @@
         {
           "type": "julia",
           "style": "plain",
-          "foreground": "p:terminal-magenta",
+          "foreground": "p:celeste-blue",
           "template": "\uE624 {{ .Full }}"
         },
         {
           "type": "ruby",
           "style": "plain",
-          "foreground": "p:terminal-red",
+          "foreground": "p:terminal-magenta",
           "template": "\uE791 {{ .Full}}"
         },
         {
@@ -119,6 +119,7 @@
         {
           "type": "executiontime",
           "style": "plain",
+          "foreground": "p:blue-bell",
           "template": " {{ .FormattedMs }} ",
           "options": {
             "threshold": 500,
