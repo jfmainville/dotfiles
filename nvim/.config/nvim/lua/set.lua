@@ -54,8 +54,8 @@ require("vim._core.ui2").enable({
 	},
 })
 
--- Use OSC 52 to copy through the terminal in remote SSH sessions and TUIOS
-if vim.env.SSH_TTY or vim.env.TUIOS_ENV == "1" then
+-- Use OSC 52 to copy through the terminal in remote SSH sessions, TUIOS, and Rex
+if vim.env.SSH_TTY or vim.env.TUIOS_ENV == "1" or vim.env.TERM_PROGRAM == "rex" then
 	local function paste()
 		return { vim.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
 	end
