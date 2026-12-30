@@ -1,6 +1,6 @@
 ---
 name: work-on
-description: Start a task from a `TASK-ID-branch-name` argument. Pulls the ClickUp task, branches, implements it, commits, and opens a draft PR. Use for "work on NUA-1234-add-login" or starting a ticket.
+description: Start a task from a `TASK-ID-branch-name` argument. Pulls the ClickUp task, branches, implements it, and commits, pushes, and creates or updates the draft PR after every prompt. Use for "work on NUA-1234-add-login" or starting a ticket.
 license: MIT
 compatibility: Requires git, authenticated `gh`, and the ClickUp MCP server.
 allowed-tools: Bash(git *) Bash(gh *) mcp__clickup__clickup_get_task mcp__clickup__clickup_get_task_comments
@@ -34,6 +34,12 @@ git fetch origin "$BASE" && git checkout "$BASE" && git pull --ff-only origin "$
 
 Follow `~/.agents/rules/general.md` and the relevant language rules. Run the project's type-check and tests.
 
-## 5. Commit and open a draft PR
+## 5. Commit, push, and create or update the draft PR
 
-Run formatting and lint checks. Commit, push, and create a draft PR against the base per `~/.agents/rules/git.md`. Resolve both effective author fields with `git config user.name` and `git config user.email`; if either is unset, configure it per `git.md`, then verify both values. After later pushes, update the PR title and body as required. Report the PR URL.
+After the initial task and every follow-up prompt in the same work-on task, complete this step before responding. Follow-up prompts continue on the existing task branch and PR; do not repeat the task lookup or branch creation unless needed.
+
+Run formatting and lint checks for the changes. Resolve both effective author fields with `git config user.name` and `git config user.email`; if either is unset, configure it per `~/.agents/rules/git.md`, then verify both values. Commit the task's changes and push the branch. Do not commit unrelated user changes without asking.
+
+Check for an existing PR for the branch. If none exists, create a draft PR against the base; otherwise update its title and body to cover the whole PR after the push. Follow `~/.agents/rules/git.md` for commits and PRs. Report the PR URL after each prompt.
+
+If a prompt produces no changes to commit, do not create an empty commit; still push any unpushed task commits and create or update the PR when possible. If a required step cannot be completed, report the blocker and what remains rather than claiming success.
