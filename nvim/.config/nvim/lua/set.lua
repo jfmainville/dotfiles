@@ -54,8 +54,9 @@ require("vim._core.ui2").enable({
 	},
 })
 
--- Use OSC 52 to copy through the terminal in remote SSH sessions, TUIOS, and Rex
-if vim.env.SSH_TTY or vim.env.TUIOS_ENV == "1" or vim.env.TERM_PROGRAM == "rex" then
+-- Use OSC 52 by default; set NVIM_NO_OSC52=1 in terminals that don't support it
+local unsupported_osc52_term = vim.tbl_contains({ "dumb", "linux" }, vim.env.TERM)
+if vim.env.NVIM_NO_OSC52 ~= "1" and not unsupported_osc52_term then
 	local function paste()
 		return { vim.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
 	end
